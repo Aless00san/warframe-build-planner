@@ -340,22 +340,6 @@ src/
 
 Decision pending. Primary goal: **cheap and simple** for a solo open-source side project.
 
-### Recommended Cheap Options
-
-| Option | Pros | Cons | Est. Cost |
-|--------|------|------|-----------|
-| **Render** free tier | Free web service + free PostgreSQL | Sleeps after inactivity, limited DB size | Free |
-| **Fly.io** free tier | Small free VM, generous egress | Free Postgres limited to 3GB storage; learning curve | Free |
-| **Hetzner Cloud** (CX11/CPX11) | Very cheap, reliable, no sleep | Manual setup; separate DB or self-hosted Postgres | ~€5/month VM |
-| **DigitalOcean Droplet** | Cheap, predictable, managed DB available | Managed DB adds cost | ~$6–12/month |
-| **Supabase free tier** | Free Postgres + auth + storage | BaaS; less control over Express backend | Free |
-
-### Suggested Deployment Architecture
-
-- Frontend: **Cloudflare Pages**, **Netlify**, or **Vercel** free tier.
-- Backend: **Render** or **Fly.io** free tier (or a small Hetzner VPS).
-- Database: managed Postgres from the same platform, or a small VPS running Postgres + app.
-
 ## License & Legal
 
 - **License:** MIT
