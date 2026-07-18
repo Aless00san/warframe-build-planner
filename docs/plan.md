@@ -40,15 +40,15 @@ A **solo, open-source** web application for creating, managing, tracking, and sh
 
 ### Static Game Data
 
-#### WFCD / warframe-items ⭐⭐⭐⭐⭐
+#### WFCD / warframe-items 
 Foundation for all static game data.
 Includes: Warframes, Weapons, Mods, Arcanes, Companions, Relics, Resources, Missions, Damage types, Mastery requirements, Polarities, Images.
 Repository: https://github.com/WFCD
 
-#### WFCD / warframe-drop-data ⭐⭐⭐⭐⭐
+#### WFCD / warframe-drop-data 
 Structured drop locations for: Mods, Blueprints, Resources, Rotation rewards, Relics.
 
-#### WFCD / warframe-worldstate-parser ⭐⭐⭐⭐☆
+#### WFCD / warframe-worldstate-parser 
 Live game information: Sorties, Archon Hunts, Steel Path Incursions, Fissures, Nightwave, Invasions, Alerts.
 
 #### WFCD / warframe-worldstate-data
@@ -338,7 +338,7 @@ src/
 
 ## Hosting / Deployment
 
-Decision pending. Primary goal: **cheap and simple** for a solo open-source side project.
+Decision pending. 
 
 ## License & Legal
 
