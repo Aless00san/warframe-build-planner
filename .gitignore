@@ -39,5 +39,3 @@ Thumbs.db
 postgres_data/
 docker-compose.override.yml
 
-# Documentation builds / local docs folder
-/docs/

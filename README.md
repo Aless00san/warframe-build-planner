@@ -2,8 +2,8 @@
 
 A solo, open-source web app for creating, managing, tracking, and sharing Warframe builds.
 
-- [Project Plan](./plan.md)
-- [Style Guide](./STYLE_GUIDE.md)
+- [Project Plan](./docs/plan.md)
+- [Style Guide](./docs/STYLE_GUIDE.md)
 
 ## Stack
 
