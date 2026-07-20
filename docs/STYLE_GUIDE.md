@@ -12,18 +12,20 @@ This guide keeps the Warframe Build Planner codebase consistent and contributor-
 ## General Project Structure
 
 - Separate frontend and backend code at the repository root.
-- Group code by feature inside the frontend, not by technical layer.
+- Group frontend code by feature inside `src/views/`, `src/components/`, and `src/stores/`.
+- Shared presentational components live in `src/components/ui/`.
+- Feature-specific components live in `src/components/<feature>/` (e.g. `src/components/build/`).
 - Keep backend code organized as `routes`, `controllers`, `services`, `schemas`, and `middleware`.
 
 ## Vue Components
 
-- Use **Composition API** with `<script setup>`.
-- Component file names are **kebab-case** (e.g. `build-card.vue`, `mod-selector.vue`).
+- Use **Composition API** with `<script setup lang="ts">`.
+- Component file names are **PascalCase** (e.g. `BuildCard.vue`, `ModSelector.vue`).
 - Imported component names and tag usage use **PascalCase** inside templates (e.g. `<BuildCard />`).
 - Define props with `defineProps<Props>()` using a TypeScript interface.
-- Define emits with `defineEmits<Emits>()`.
-- Use `scoped` styles by default. Use a global stylesheet only for Bulma variables and truly global utilities.
-- Wrap repeated Bulma patterns in small reusable components instead of duplicating markup.
+- Define emits with `defineEmits<Emits>()`. Prefer the tuple-style syntax for type safety.
+- Use `scoped` styles by default. Use a global stylesheet only for design tokens and truly global utilities.
+- Wrap repeated UI patterns in small reusable components instead of duplicating markup (see `frontend/src/components/ui/`).
 
 ## TypeScript
 
@@ -42,13 +44,19 @@ This guide keeps the Warframe Build Planner codebase consistent and contributor-
 - Semicolons are enabled by default.
 - Trailing commas in multiline objects and arrays.
 
-## Styling and Bulma
+## Styling and Tailwind CSS
 
-- Override Bulma variables in a dedicated file (e.g. `src/styles/variables.scss`).
-- Use Bulma utility classes for layout, spacing, typography, and colors.
-- Create small wrapper components for repeated UI patterns.
-- Avoid custom CSS unless Bulma cannot provide the required style.
-- Follow the existing color palette once it is defined in the Bulma variables file.
+- Use **Tailwind CSS v4** with CSS-first configuration.
+- Design tokens live as CSS custom properties in `frontend/src/styles/main.css` and are registered in the `@theme` block so Tailwind utilities can reference them.
+- The color palette is split into dark and light themes. Switching is done via `data-theme="dark" | "light"` on the `<html>` element.
+- Use Tailwind utility classes for layout, spacing, typography, and colors first.
+- Add custom CSS only when utilities cannot express the design cleanly (e.g., the hex-grid background, focus-ring, or transitions).
+- Keep the visual direction documented in `DESIGN.md` and update it when the look changes.
+
+## Icons and Typography
+
+- Use **Inter** as the sole font family, loaded via `@fontsource/inter`.
+- Use **Phosphor Icons** (`@phosphor-icons/vue`) for all icons. Import the `Ph`-prefixed named export and alias it if desired (e.g. `import { PhClock as Clock } from '@phosphor-icons/vue';`).
 
 ## Backend Conventions
 

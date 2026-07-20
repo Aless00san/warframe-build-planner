@@ -97,6 +97,12 @@ Useful for: Platinum prices, buy/sell orders, market statistics, Ducat values, t
 - **GitHub Actions** CI: lint, type-check, test, build
 - **Hosting:** TBD — see Hosting / Deployment section for cheap options
 
+### Local Database Notes
+
+- If Docker is unavailable, PostgreSQL can be installed directly on the host.
+- The Prisma migration user needs the `CREATEDB` permission because `prisma migrate dev` creates a temporary shadow database. The permission can be revoked after migrations are applied, but must be re-granted before any future `prisma migrate dev` run.
+- Example: `ALTER USER wf_user WITH CREATEDB;` / `ALTER USER wf_user WITH NOCREATEDB;`
+
 ## Data Model
 
 ```prisma

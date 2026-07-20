@@ -39,3 +39,6 @@ Thumbs.db
 postgres_data/
 docker-compose.override.yml
 
+# Project status notes
+docs/projectstatus.md
+
